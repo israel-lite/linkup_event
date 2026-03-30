@@ -19,8 +19,8 @@
                 <div class="hidden md:block">
                     <div class="ml-10 flex items-baseline space-x-4">
                         <a href="#" class="text-gray-900 hover:bg-gray-100 px-3 py-2 rounded-md text-sm font-medium">Home</a>
-                        <a href="login.html" class="text-gray-600 hover:bg-gray-100 px-3 py-2 rounded-md text-sm font-medium">Login</a>
-                        <a href="signup.html" class="text-gray-600 hover:bg-gray-100 px-3 py-2 rounded-md text-sm font-medium">Sign Up</a>
+                        <a href="#" onclick="showNewEventForm()" class="text-gray-600 hover:bg-gray-100 px-3 py-2 rounded-md text-sm font-medium">New Event</a>
+                        <a href="#" onclick="logout()" class="text-gray-600 hover:bg-gray-100 px-3 py-2 rounded-md text-sm font-medium">Logout</a>
                     </div>
                 </div>
             </div>
@@ -78,7 +78,168 @@
         </div>
     </section>
 
-    <!-- Call-to-action Section -->
+    <!-- New Event Modal -->
+    <div id="newEventModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden overflow-y-auto h-full w-full z-50">
+        <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+            <div class="mt-3">
+                <h3 class="text-lg font-medium text-gray-900 mb-4">Create New Event</h3>
+                <form id="newEventForm" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Event Title</label>
+                        <input type="text" id="eventTitle" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Location</label>
+                        <input type="text" id="eventLocation" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Date & Time</label>
+                        <input type="datetime-local" id="eventDateTime" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+                        <textarea id="eventDescription" rows="3" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                    </div>
+                    <div class="flex justify-end space-x-3">
+                        <button type="button" onclick="hideNewEventForm()" class="px-4 py-2 bg-gray-300 text-gray-700 rounded-md hover:bg-gray-400">Cancel</button>
+                        <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">Create Event</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Events Display Section -->
+    <section id="eventsSection" class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-gray-900 mb-8">Upcoming Events</h2>
+            <div id="eventsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Events will be displayed here -->
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Sample events data
+        let events = [
+            {
+                id: 1,
+                title: "Morning Yoga in the Park",
+                location: "Central Park",
+                dateTime: "2024-04-01T07:00",
+                description: "Start your day with refreshing yoga session",
+                attendees: 12
+            },
+            {
+                id: 2,
+                title: "Coffee & Code Meetup",
+                location: "Downtown Cafe",
+                dateTime: "2024-04-02T14:00",
+                description: "Casual coding session with fellow developers",
+                attendees: 8
+            }
+        ];
+
+        // Show new event form
+        function showNewEventForm() {
+            document.getElementById('newEventModal').classList.remove('hidden');
+        }
+
+        // Hide new event form
+        function hideNewEventForm() {
+            document.getElementById('newEventModal').classList.add('hidden');
+            document.getElementById('newEventForm').reset();
+        }
+
+        // Handle new event submission
+        document.getElementById('newEventForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const newEvent = {
+                id: events.length + 1,
+                title: document.getElementById('eventTitle').value,
+                location: document.getElementById('eventLocation').value,
+                dateTime: document.getElementById('eventDateTime').value,
+                description: document.getElementById('eventDescription').value,
+                attendees: 1
+            };
+            
+            events.push(newEvent);
+            displayEvents();
+            hideNewEventForm();
+            
+            // Show success message
+            showNotification('Event created successfully!');
+        });
+
+        // Display events
+        function displayEvents() {
+            const eventsList = document.getElementById('eventsList');
+            eventsList.innerHTML = '';
+            
+            events.forEach(event => {
+                const eventCard = document.createElement('div');
+                eventCard.className = 'bg-white p-6 rounded-lg shadow-md';
+                eventCard.innerHTML = `
+                    <h3 class="text-xl font-semibold mb-2">${event.title}</h3>
+                    <p class="text-gray-600 mb-2">${event.description}</p>
+                    <div class="flex items-center text-sm text-gray-500 mb-2">
+                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                        ${event.location}
+                    </div>
+                    <div class="flex items-center text-sm text-gray-500 mb-3">
+                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        ${new Date(event.dateTime).toLocaleString()}
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm text-gray-600">${event.attendees} attendees</span>
+                        <button onclick="joinEvent(${event.id})" class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm hover:bg-blue-700">Join</button>
+                    </div>
+                `;
+                eventsList.appendChild(eventCard);
+            });
+        }
+
+        // Join event
+        function joinEvent(eventId) {
+            const event = events.find(e => e.id === eventId);
+            if (event) {
+                event.attendees++;
+                displayEvents();
+                showNotification('You joined the event!');
+            }
+        }
+
+        // Logout function
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                showNotification('Logged out successfully!');
+                setTimeout(() => {
+                    window.location.href = 'detail.html';
+                }, 1000);
+            }
+        }
+
+        // Show notification
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-md shadow-lg z-50';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Initialize events display
+        displayEvents();
+    </script>
     <section class="bg-gray-100 py-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h2 class="text-3xl font-bold text-gray-900 mb-4">Ready to Join the Fun?</h2>

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Events - LinkUp</title>
+    <link href="./dist/output.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+    <!-- Navbar -->
+    <nav class="bg-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-2xl font-bold text-blue-600">LinkUp</h1>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="index.html" class="text-gray-900 hover:bg-gray-100 px-3 py-2 rounded-md text-sm font-medium">Home</a>
+                        <a href="#" onclick="showNewEventForm()" class="text-gray-600 hover:bg-gray-100 px-3 py-2 rounded-md text-sm font-medium">New Event</a>
+                        <a href="#" onclick="logout()" class="text-gray-600 hover:bg-gray-100 px-3 py-2 rounded-md text-sm font-medium">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-blue-500 to-purple-600 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Explore Events</h2>
+            <p class="text-xl text-center text-blue-100">Discover amazing events happening around you</p>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="py-8 bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row gap-4 items-center">
+                <div class="flex-1">
+                    <input type="text" id="searchInput" placeholder="Search events by title, location, or description..." 
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div class="flex gap-2">
+                    <select id="categoryFilter" class="px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="">All Categories</option>
+                        <option value="sports">Sports</option>
+                        <option value="study">Study</option>
+                        <option value="social">Social</option>
+                        <option value="music">Music</option>
+                        <option value="food">Food</option>
+                    </select>
+                    <button onclick="searchEvents()" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition duration-300">
+                        Search
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Grid -->
+    <section class="py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div id="eventsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Events will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- New Event Modal -->
+    <div id="newEventModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden overflow-y-auto h-full w-full z-50">
+        <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+            <div class="mt-3">
+                <h3 class="text-lg font-medium text-gray-900 mb-4">Create New Event</h3>
+                <form id="newEventForm" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Event Title</label>
+                        <input type="text" id="eventTitle" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Location</label>
+                        <input type="text" id="eventLocation" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Date & Time</label>
+                        <input type="datetime-local" id="eventDateTime" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Category</label>
+                        <select id="eventCategory" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">Select Category</option>
+                            <option value="sports">Sports</option>
+                            <option value="study">Study</option>
+                            <option value="social">Social</option>
+                            <option value="music">Music</option>
+                            <option value="food">Food</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+                        <textarea id="eventDescription" rows="3" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                    </div>
+                    <div class="flex justify-end space-x-3">
+                        <button type="button" onclick="hideNewEventForm()" class="px-4 py-2 bg-gray-300 text-gray-700 rounded-md hover:bg-gray-400">Cancel</button>
+                        <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">Create Event</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample events data with images
+        let events = [
+            {
+                id: 1,
+                title: "Morning Yoga in the Park",
+                location: "Central Park",
+                dateTime: "2024-04-01T07:00",
+                category: "sports",
+                description: "Start your day with refreshing yoga session in the beautiful Central Park. All levels welcome!",
+                image: "https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=400&h=250&fit=crop",
+                attendees: 12
+            },
+            {
+                id: 2,
+                title: "Coffee & Code Meetup",
+                location: "Downtown Cafe",
+                dateTime: "2024-04-02T14:00",
+                category: "study",
+                description: "Casual coding session with fellow developers. Bring your laptop and project ideas!",
+                image: "https://images.unsplash.com/photo-1521185943327-994e35e6b4b4?w=400&h=250&fit=crop",
+                attendees: 8
+            },
+            {
+                id: 3,
+                title: "Jazz Night at Blue Note",
+                location: "Blue Note Jazz Club",
+                dateTime: "2024-04-03T20:00",
+                category: "music",
+                description: "Enjoy an evening of smooth jazz with local musicians. Drinks and appetizers available.",
+                image: "https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=400&h=250&fit=crop",
+                attendees: 25
+            },
+            {
+                id: 4,
+                title: "Food Truck Festival",
+                location: "Main Street Plaza",
+                dateTime: "2024-04-04T11:00",
+                category: "food",
+                description: "Taste the best street food from local food trucks. Live music and family-friendly activities.",
+                image: "https://images.unsplash.com/photo-1560807707-8cc948219dcb?w=400&h=250&fit=crop",
+                attendees: 45
+            },
+            {
+                id: 5,
+                title: "Beach Volleyball Tournament",
+                location: "Sunset Beach",
+                dateTime: "2024-04-05T10:00",
+                category: "sports",
+                description: "Join our friendly beach volleyball tournament. Teams of 4, all skill levels welcome!",
+                image: "https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=400&h=250&fit=crop",
+                attendees: 16
+            },
+            {
+                id: 6,
+                title: "Board Game Night",
+                location: "Community Center",
+                dateTime: "2024-04-06T18:00",
+                category: "social",
+                description: "Bring your favorite board games or try ours. Meet new people and have fun!",
+                image: "https://images.unsplash.com/photo-1523961131990-5ea7c61b2107?w=400&h=250&fit=crop",
+                attendees: 20
+            }
+        ];
+
+        // Display events
+        function displayEvents(eventsToShow = events) {
+            const eventsGrid = document.getElementById('eventsGrid');
+            eventsGrid.innerHTML = '';
+            
+            eventsToShow.forEach(event => {
+                const eventCard = document.createElement('div');
+                eventCard.className = 'bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition duration-300';
+                eventCard.innerHTML = `
+                    <img src="${event.image}" alt="${event.title}" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-semibold text-gray-900">${event.title}</h3>
+                            <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">${event.category}</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">${event.description}</p>
+                        <div class="space-y-2 mb-4">
+                            <div class="flex items-center text-sm text-gray-500">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                                ${event.location}
+                            </div>
+                            <div class="flex items-center text-sm text-gray-500">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                ${new Date(event.dateTime).toLocaleString()}
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-600">${event.attendees} attendees</span>
+                            <button onclick="joinEvent(${event.id})" class="bg-blue-600 text-white px-4 py-2 rounded-md text-sm hover:bg-blue-700 transition duration-300">
+                                Join Event
+                            </button>
+                        </div>
+                    </div>
+                `;
+                eventsGrid.appendChild(eventCard);
+            });
+        }
+
+        // Search events
+        function searchEvents() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const category = document.getElementById('categoryFilter').value;
+            
+            const filteredEvents = events.filter(event => {
+                const matchesSearch = event.title.toLowerCase().includes(searchTerm) || 
+                                     event.description.toLowerCase().includes(searchTerm) ||
+                                     event.location.toLowerCase().includes(searchTerm);
+                const matchesCategory = !category || event.category === category;
+                
+                return matchesSearch && matchesCategory;
+            });
+            
+            displayEvents(filteredEvents);
+        }
+
+        // Show new event form
+        function showNewEventForm() {
+            document.getElementById('newEventModal').classList.remove('hidden');
+        }
+
+        // Hide new event form
+        function hideNewEventForm() {
+            document.getElementById('newEventModal').classList.add('hidden');
+            document.getElementById('newEventForm').reset();
+        }
+
+        // Handle new event submission
+        document.getElementById('newEventForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const newEvent = {
+                id: events.length + 1,
+                title: document.getElementById('eventTitle').value,
+                location: document.getElementById('eventLocation').value,
+                dateTime: document.getElementById('eventDateTime').value,
+                category: document.getElementById('eventCategory').value,
+                description: document.getElementById('eventDescription').value,
+                image: `https://images.unsplash.com/photo-${Math.floor(Math.random() * 1000000)}?w=400&h=250&fit=crop`,
+                attendees: 1
+            };
+            
+            events.push(newEvent);
+            displayEvents();
+            hideNewEventForm();
+            showNotification('Event created successfully!');
+        });
+
+        // Join event
+        function joinEvent(eventId) {
+            const event = events.find(e => e.id === eventId);
+            if (event) {
+                event.attendees++;
+                displayEvents();
+                showNotification('You joined the event!');
+            }
+        }
+
+        // Logout function
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                showNotification('Logged out successfully!');
+                setTimeout(() => {
+                    window.location.href = 'detail.html';
+                }, 1000);
+            }
+        }
+
+        // Show notification
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-md shadow-lg z-50';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Search on enter key
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchEvents();
+            }
+        });
+
+        // Initialize events display
+        displayEvents();
+    </script>
+</body>
+</html>
