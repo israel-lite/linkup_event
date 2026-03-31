@@ -20,7 +20,7 @@ Frontend-only build for a Pop-Up Event platform.
 - Open index.html in browser (or use Live Server)
 
 ## Team Responsibilities
-- Landing Page (JG)
+- Landing Page (Israel)
 - Login Page (Daniel)
 - Privacy Policy (Joseph)
 - Terms & Conditions (EditorFreedom)
