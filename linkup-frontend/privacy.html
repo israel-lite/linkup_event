@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="./dist/output.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+       <!-- Navbar -->
+    <nav class="bg-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                </svg>
+                            </div>
+                            <h1 class="text-2xl font-bold logo">LinkUp</h1>
+                        </div>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-center space-x-3">
+                        <button onclick="window.location.href='#'" class="nav-button bg-white text-gray-700 px-4 py-2 rounded-lg border border-gray-300 hover:bg-gray-50 font-medium">
+                            <svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                            </svg>
+                            Home
+                        </button>
+                        <button onclick="showNewEventForm()" class="nav-button bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 font-medium">
+                            <svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                            </svg>
+                            New Event
+                        </button>
+                        <button onclick="logout()" class="nav-button bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700 font-medium">
+                            <svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+                            </svg>
+                            Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+        <!-- Privacy & Policy -->
+    <div class="mx-2 sm:mx-8 lg:mx-17 mt-10">
+        <div class="flex flex-col sm:flex-row px-3 py-1">
+            <p class="text-white bg-blue-600 py-3 px-5 sm:px-10 text-lg sm:text-2xl rounded-t-lg sm:rounded-t-none sm:rounded-l-lg text-center">Privacy Policy</p>
+            <p class="text-black bg-white text-lg sm:text-2xl py-3 px-5 sm:px-10 rounded-b-lg sm:rounded-b-none sm:rounded-r-lg text-center"><a href="#terms">Terms & Conditions</a></p>
+        </div>
+
+        <!-- privacy policy -->
+        <div class="bg-white ml-3 mr-1 mt-8 mb-2 rounded-lg py-3 px-4 sm:px-8">
+            <p class="text-2xl sm:text-4xl pt-5">Privacy Policy</p>
+            <p class="pt-5 text-sm sm:text-base">By using LinkUp, you agree to the collection and use of information as described in this Privacy Policy. We are committed to protecting your personal data and your right to privacy.</p>
+            <p class="pt-5 text-sm sm:text-base"><span class="font-bold"> What we collect</span> <br>
+                We collect information you provide (name, email, profile details, event data) and information generated automatically (IP address, device info, usage patterns, and approximate location if permitted).
+            </p>
+
+            <p class="pt-5 text-sm sm:text-base"><span class="font-bold"> How we use it</span> <br>
+                To operate your account, show relevant events, send confirmations and optional updates, prevent fraud, and improve the platform.
+            </p>
+
+            <p class="pt-5 text-sm sm:text-base"><span class="font-bold"> Sharing</span> <br>
+                We do not sell your data. We only share it with service providers who help run the platform, other users as part of normal community activity, or when required by law.
+            </p>
+
+            <p class="pt-5 text-sm sm:text-base"><span class="font-bold"> Cookies</span> <br>
+                We use essential, analytics, and preference cookies. You can manage these in your browser settings.
+            </p>
+
+            <p class="pt-5 text-sm sm:text-base"><span class="font-bold"> Security</span> <br>
+                We use encryption and industry-standard safeguards to protect your data.
+            </p>
+
+        </div>
+
+
+        <!-- Terms and conditions -->
+        <div class="bg-white ml-3 mr-1 mt-1 mb-10 rounded-lg py-3 px-4 sm:px-8" id="terms">
+            <p class="text-2xl sm:text-4xl pt-5">Terms and Conditions</p>
+            <p class="pt-5 text-sm sm:text-base"><span class="font-bold"> Acceptance</span> <br>
+                By using LinkUp, you agree to these Terms. You must be at least 13 years old to use the platform. If using LinkUp on behalf of an organisation, you confirm you have authority to bind that organisation.
+            </p>
+
+            <p class="pt-5 text-sm sm:text-base"><span class="font-bold"> Our Service</span> <br>
+                LinkUp is a platform for discovering, creating, and joining local pop-up events. We connect organisers and attendees but are not responsible for the content, quality, safety, or legality of any event listed.
+            </p>
+
+            <p class="pt-5 text-sm sm:text-base"><span class="font-bold"> Your Account</span> <br>
+                You are responsible for keeping your account secure and for all activity under it. Provide accurate information and do not share your credentials or create multiple accounts.
+            </p>
+
+            <p class="pt-5 text-sm sm:text-base"><span class="font-bold"> Acceptable Use</span> <br>
+                You agree not to post false or misleading content, harass other users, spam, scrape data, disrupt the platform, or use LinkUp for any illegal purpose.
+            </p>
+
+            <p class="pt-5 text-sm sm:text-base"><span class="font-bold"> Events</span> <br>
+                
+                Event organisers are fully responsible for their events, including legal compliance, accuracy of details, and attendee safety. LinkUp may remove any event that violates these Terms without notice.
+            </p>
+
+        </div>
+</div>
+
+
+<!-- Enhanced Footer -->
+<footer class="bg-gradient-to-r from-gray-800 to-gray-900 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Main Footer Content -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+            <!-- Company Info -->
+            <div class="text-center md:text-left">
+                <div class="flex items-center justify-center md:justify-start mb-4">
+                    <div class="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center mr-3">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold">LinkUp</h3>
+                </div>
+                <p class="text-gray-400 mb-4 text-sm sm:text-base">Your gateway to discovering and creating amazing local pop-up events. Connect with your community like never before.</p>
+                <div class="flex justify-center md:justify-start space-x-4">
+                    <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12a11.999 11.999 0 0012 12zm-6-6c0 1.657-1.343 3-3 3s-3-1.343-3-3 1.343-3 3 3zm-11 5h22v2H1z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M23.953 4.57a10 10 0 01-2.825.748 10.003 10.003 0 01-2.822-.748zM12 15a3 3 0 100-6 3 3 0 000 6z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.926 3.252 3.252 0 005.836 1.986C18.025 12.06 12 16.03 12 16.03s-6.025-3.97-6.025-3.97C4.416 12.06 4.796 12.163 4.796 12.163s3.584-.012 4.85-.07c3.252-.926 3.252-3.252 3.252-3.252 0-5.836-1.986C17.825 4.163 15.204 4.163 12 4.163zm0 1.5c2.903 0 5.25 2.347 5.25 5.25s-2.347 5.25-5.25 5.25S6.75 13.913 6.75 11.01 9.097 6.75 12 6.75zm0 7.5c-1.376 0-2.5-1.124-2.5-2.5s1.124-2.5 2.5-2.5 2.5 1.124 2.5 2.5-1.124 2.5-2.5 2.5z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="text-center">
+                <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                <ul class="space-y-2">
+                    <li><a href="explore-events.html" class="text-gray-400 hover:text-white transition duration-300">Explore Events</a></li>
+                    <li><a href="#" onclick="showNewEventForm()" class="text-gray-400 hover:text-white transition duration-300">Create Event</a></li>
+                    <li><a href="detail.html" class="text-gray-400 hover:text-white transition duration-300">About Us</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition duration-300">How It Works</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact & Support -->
+            <div class="text-center md:text-right">
+                <h4 class="text-lg font-semibold mb-4">Get in Touch</h4>
+                <p class="text-gray-400 mb-6 text-sm sm:text-base">Have questions? We're here to help you connect with your community.</p>
+                
+                <!-- Centered Contact Button -->
+                <div class="flex justify-center md:justify-end mb-4">
+                    <a href="contact.html" class="inline-flex items-center bg-gradient-to-r from-blue-500 to-purple-600 text-white px-4 sm:px-6 py-3 rounded-full font-medium hover:from-blue-600 hover:to-purple-700 transition-all duration-300 transform hover:scale-105 shadow-lg text-sm sm:text-base">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                        Contact Support
+                    </a>
+                </div>
+                
+                <div class="text-sm text-gray-400">
+                    <p>📧 support@linkup.com</p>
+                    <p>📞 +1 (555) 123-4567</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="border-t border-gray-700 pt-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="text-gray-400 text-sm mb-4 md:mb-0">
+                    <p>&copy; 2024 LinkUp. All rights reserved.</p>
+                </div>
+                <div class="flex flex-wrap justify-center gap-4 sm:gap-6 text-sm">
+                    <a href="privacy.html" class="text-gray-400 hover:text-white transition duration-300">Privacy Policy</a>
+                    <a href="terms.html" class="text-gray-400 hover:text-white transition duration-300">Terms & Conditions</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition duration-300">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    
+</body>
+</html>
